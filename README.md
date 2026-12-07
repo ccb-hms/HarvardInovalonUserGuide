@@ -272,20 +272,13 @@ drivers accessible in your session. Load the required modules with:
 module load gcc/14.2.0 unixODBC freetds msodbcsql17
 ```
 
-`unixODBC`, `freetds`, and `msodbcsql17` are loaded here without a version
-number on purpose: as of this writing, O2 only has one version of each
-installed, so omitting the version loads whichever one is current.
-That means this command keeps working even after HMS Research Computing
-retires the current build in favor of a newer one, without this guide
-needing to be updated every time. (`gcc` is pinned to `14.2.0` because
-multiple versions are installed and this is the one these tools were
-tested against.) If this command ever fails because a module name can't
-be found at all, run e.g. `module avail freetds` to see what's installed.
-
-As of December 2026, these resolve to `unixODBC/2.3.12`, `freetds/1.5.4`,
-and `msodbcsql17/17.10.6.1-1` — useful as a known-working reference point
-if you need to compare against what you're seeing, but not something you
-need to type explicitly.
+`unixODBC`, `freetds`, and `msodbcsql17` are loaded without a version
+number since O2 currently has only one version of each installed, so
+this command keeps working as those get updated (`gcc` stays pinned
+since multiple versions exist). As of December 2026 these resolve to
+`unixODBC/2.3.12`, `freetds/1.5.4`, and `msodbcsql17/17.10.6.1-1`; if
+`module load` ever fails outright, run `module avail freetds` (or the
+other name) to see what's currently installed.
 
 That command can be executed in the shell on a per-session basis, or you
 can add it to your shell initialization file, e.g., by adding it to the
