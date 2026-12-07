@@ -274,8 +274,9 @@ module load gcc/14.2.0 unixODBC freetds msodbcsql17
 
 `unixODBC`, `freetds`, and `msodbcsql17` are loaded without a version
 number since O2 currently has only one version of each installed, so
-this command keeps working as those get updated (`gcc` stays pinned
-since multiple versions exist). As of December 2026 these resolve to
+this command keeps working as those get updated (`gcc` stays pinned to
+`14.2.0` since these are hierarchical modules only exposed under that
+specific `gcc` version). As of December 2026 these resolve to
 `unixODBC/2.3.12`, `freetds/1.5.4`, and `msodbcsql17/17.10.6.1-1`; if
 `module load` ever fails outright, run `module avail freetds` (or the
 other name) to see what's currently installed.
