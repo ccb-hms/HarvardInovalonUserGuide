@@ -269,8 +269,23 @@ server from either R or Python, you need to make the underlying database
 drivers accessible in your session. Load the required modules with:
 
 ```         
-module load gcc/14.2.0 unixODBC/2.3.12 freetds/1.5.4 msodbcsql17/17.10.6.1-1
+module load gcc/14.2.0 unixODBC freetds msodbcsql17
 ```
+
+`unixODBC`, `freetds`, and `msodbcsql17` are loaded here without a version
+number on purpose: as of this writing, O2 only has one version of each
+installed, so omitting the version loads whichever one is current.
+That means this command keeps working even after HMS Research Computing
+retires the current build in favor of a newer one, without this guide
+needing to be updated every time. (`gcc` is pinned to `14.2.0` because
+multiple versions are installed and this is the one these tools were
+tested against.) If this command ever fails because a module name can't
+be found at all, run e.g. `module avail freetds` to see what's installed.
+
+As of December 2026, these resolve to `unixODBC/2.3.12`, `freetds/1.5.4`,
+and `msodbcsql17/17.10.6.1-1` — useful as a known-working reference point
+if you need to compare against what you're seeing, but not something you
+need to type explicitly.
 
 That command can be executed in the shell on a per-session basis, or you
 can add it to your shell initialization file, e.g., by adding it to the
@@ -281,8 +296,10 @@ out and then back in to the cluster after you edit the file, before you
 attempt to connect to the database.
 
 To verify that the modules successfully loaded in your session, you can
-run the `module list` command. You should see `msodbcsql17/17.10.6.1-1`
-and the others listed above among the currently loaded modules, e.g.:
+run the `module list` command. You should see `gcc`, `unixODBC`,
+`freetds`, and `msodbcsql17` among the currently loaded modules, e.g.
+(the exact version numbers below may differ from what you see, since
+O2's installed versions change over time):
 
 ```         
 USERNAME@compute-e-16-233 (~): module list
@@ -375,8 +392,8 @@ example R code in `Code/R/ConnectToDatabase.R`.
 
 ### Python
 
-With the `gcc/14.2.0 unixODBC/2.3.12 freetds/1.5.4 msodbcsql17/17.10.6.1-1` modules
-loaded as described above, and kerberos tickets acquired, you will need
+With the `gcc/14.2.0 unixODBC freetds msodbcsql17` modules loaded as
+described above, and kerberos tickets acquired, you will need
 to add the following module to your environment to run Python. The
 latest version of Python installed on O2 that is compatible with the
 database connectivity tools is python 3.7.4.
@@ -413,7 +430,7 @@ running jobs through the Portal.
 
 When you specify the RStudio job in the O2 portal, you need to add these
 to the "Modules to be loaded" field:
-`gcc/14.2.0 unixODBC/2.3.12 freetds/1.5.4 msodbcsql17/17.10.6.1-1 R/4.4.2`
+`gcc/14.2.0 unixODBC freetds msodbcsql17 R/4.4.2`
 
 Once your RStudio session is available, click on the following menu
 items: Tools -\> Terminal -\> New Terminal
