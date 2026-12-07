@@ -50,11 +50,11 @@ reached at
 
 ## Connecting to the Database Server with Remote Desktop
 
-If you are on a macOS machine, you can install the Remote Desktop client
-through HMS Self Service rather than the Apple App Store. Microsoft
-renamed this app from “Microsoft Remote Desktop” to “Windows App” —
-search Self Service for “Windows App” and install it. If you are on a
-Windows computer, then you
+If you are on a macOS machine, you can install Microsoft's remote
+desktop client through HMS Self Service rather than the Apple App
+Store. Microsoft renamed this app from “Microsoft Remote Desktop” to
+“Windows App” — search Self Service for “Windows App” and install it.
+If you are on a Windows computer, then you
 should have the Remote Desktop tool installed by default (it’s typically
 located in the “Windows Accessories” folder in your start menu). On
 Linux, [Remmina](https://remmina.org/) should work.
